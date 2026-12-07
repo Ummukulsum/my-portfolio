@@ -216,7 +216,7 @@ export default function LendisiCaseStudy() {
       <section className="case-hero">
         <div className="case-hero-copy">
           <p className="case-eyebrow">XAI · RESPONSIBLE FINANCE · FINAL-YEAR PROJECT</p>
-          <h1>Lendisi: an explainable loan decision system</h1>
+          <h1>Lendisi: Explainable Loan Decision System</h1>
           <p className="case-lede">When the system rejects a loan, it says why and what the applicant could change.</p>
           <div className="case-meta">
             <div><span>ROLE</span><strong>Individual final-year project · APU</strong></div>

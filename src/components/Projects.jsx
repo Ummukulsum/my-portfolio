@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 
 const PROJECTS = [
   {
-    title: 'Lendisi: an explainable loan decision system',
-    desc: 'When the system rejects a loan, it says why and what the applicant could change.',
+    title: 'Lendisi: Explainable Loan Decision System',
+    desc: 'Interpretable loan assessment platform using XGBoost, SHAP, and DiCE to surface the exact drivers behind approval outcomes and generate actionable paths to qualify. Features a LangGraph advisory workflow grounded in bank product disclosure sheets alongside fairness auditing across applicant groups.',
     tags: ['Python', 'XGBoost', 'SHAP', 'DiCE', 'LangGraph', 'Streamlit', 'Supabase'],
     cat: 'data',
     href: '/projects/lendisi',
