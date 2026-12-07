@@ -1,6 +1,15 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const PROJECTS = [
+  {
+    title: 'Lendisi: an explainable loan decision system',
+    desc: 'When the system rejects a loan, it says why and what the applicant could change.',
+    tags: ['Python', 'XGBoost', 'SHAP', 'DiCE', 'LangGraph', 'Streamlit', 'Supabase'],
+    cat: 'data',
+    href: '/projects/lendisi',
+    featured: true,
+  },
   {
     title: 'Automated Purchase Order System',
     desc: 'Modular Purchase Order Management System using OOP principles (encapsulation, inheritance, polymorphism) to streamline procurement workflows. Features role-based access control across Admin, Sales, Purchase, Inventory, and Finance modules with file-based persistence for simplified deployment.',
@@ -59,6 +68,70 @@ const CATS = [
   { key: 'systems', label: 'Systems' },
 ];
 
+function ProjectRow({ project, index }) {
+  const content = (
+    <>
+      <span className="display-italic project-num">
+        {String(index + 1).padStart(2, '0')}
+      </span>
+
+      <div className="project-body">
+        {project.featured && (
+          <div className="lendisi-card-preview" aria-label="Illustrative loan decision explanation preview">
+            <span className="preview-kicker">LENDISI · DECISION EXPLANATION</span>
+            <div className="preview-result">
+              <strong>Not approved</strong>
+              <span>Here’s what influenced the result</span>
+            </div>
+            <div className="preview-factor">
+              <span>Debt-to-income ratio</span>
+              <i><b /></i>
+              <strong>−</strong>
+            </div>
+            <div className="preview-factor">
+              <span>Credit history</span>
+              <i><b /></i>
+              <strong>+</strong>
+            </div>
+          </div>
+        )}
+        <h3 className="project-title">{project.title}</h3>
+        <p className="project-desc">{project.desc}</p>
+        <div className="project-tags">
+          {project.tags.map((tag) => (
+            <span className="tag" key={tag}>{tag}</span>
+          ))}
+        </div>
+      </div>
+
+      <div className="project-actions">
+        {project.featured && <span className="project-link-btn">Case study ↗</span>}
+        {project.demo && (
+          <a className="project-link-btn" href={project.demo} target="_blank" rel="noopener noreferrer">
+            Live ↗
+          </a>
+        )}
+        {project.code && project.code !== '#' && (
+          <a className="project-link-btn" href={project.code} target="_blank" rel="noopener noreferrer">
+            Code ↗
+          </a>
+        )}
+      </div>
+    </>
+  );
+  const className = `project-row${project.href ? ' project-row-link' : ''}${project.featured ? ' project-row-featured' : ''}`;
+
+  return project.href ? (
+    <Link className={className} key={project.title} to={project.href}>
+      {content}
+    </Link>
+  ) : (
+    <div className={className} key={project.title}>
+      {content}
+    </div>
+  );
+}
+
 export default function Projects() {
   const [filter, setFilter] = useState('all');
 
@@ -85,35 +158,8 @@ export default function Projects() {
         </div>
 
         <div className="projects-list">
-          {visible.map((p, i) => (
-            <div className="project-row" key={p.title}>
-              <span className="display-italic project-num">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-
-              <div className="project-body">
-                <h3 className="project-title">{p.title}</h3>
-                <p className="project-desc">{p.desc}</p>
-                <div className="project-tags">
-                  {p.tags.map((t) => (
-                    <span className="tag" key={t}>{t}</span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="project-actions">
-                {p.demo && (
-                  <a className="project-link-btn" href={p.demo} target="_blank" rel="noopener noreferrer">
-                    Live ↗
-                  </a>
-                )}
-                {p.code && p.code !== '#' && (
-                  <a className="project-link-btn" href={p.code} target="_blank" rel="noopener noreferrer">
-                    Code ↗
-                  </a>
-                )}
-              </div>
-            </div>
+          {visible.map((project, index) => (
+            <ProjectRow project={project} index={index} key={project.title} />
           ))}
         </div>
       </div>
